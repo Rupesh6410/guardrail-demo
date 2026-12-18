@@ -61,6 +61,17 @@ jobs:
             -t guardrailacr6410.azurecr.io/guardrail-api:${{ github.sha }} \
             .
 
+       # 6. Trivy - Container Image Vulnerability Scanning
+      - name: Trivy Image Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: guardrailacr6410.azurecr.io/guardrail-api:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
       # 6. Authenticate with Azure using OIDC
       - name: Azure Login
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
