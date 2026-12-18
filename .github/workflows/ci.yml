@@ -44,7 +44,7 @@ jobs:
       # 4. Semgrep - Static Application Security Testing
       - name: Install Semgrep
         run: |
-          python -m pip install semgrep
+          pipx install semgrep
 
       - name: Run Semgrep security scan
         run: |
