@@ -41,6 +41,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # 4. Semgrep - Static Application Security Testing
+      - name: Install Semgrep
+        run: |
+          python -m pip install semgrep
+
+      - name: Run Semgrep security scan
+        run: |
+          semgrep scan --config p/default .
+
       # 4. Run automated tests
       - name: Run tests
         run: pytest -v
