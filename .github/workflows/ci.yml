@@ -22,6 +22,13 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      # 2. Scan repository for exposed secrets
+      - name: Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
       # 2. Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
