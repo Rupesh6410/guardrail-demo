@@ -101,3 +101,36 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           docker push guardrailacr6410.azurecr.io/guardrail-api:${{ github.sha }}
+      # 9. Install Cosign
+      - name: Install Cosign
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: sigstore/cosign-installer@v4.1.4
+
+      # 10. Retrieve immutable image digest
+      - name: Get image digest
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          DIGEST=$(az acr repository show \
+            --name guardrailacr6410 \
+            --image guardrail-api:${{ github.sha }} \
+            --query digest \
+            --output tsv)
+
+          echo "IMAGE_DIGEST=$DIGEST" >> "$GITHUB_ENV"
+          echo "Image digest: $DIGEST"
+
+      # 11. Sign Docker image using Cosign
+      - name: Sign image with Cosign
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cosign sign --yes \
+            guardrailacr6410.azurecr.io/guardrail-api@${IMAGE_DIGEST}
+
+      # 12. Verify Docker image signature
+      - name: Verify image signature
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cosign verify \
+            guardrailacr6410.azurecr.io/guardrail-api@${IMAGE_DIGEST} \
+            --certificate-identity="https://github.com/Rupesh6410/guardrail-demo/.github/workflows/ci.yml@refs/heads/main" \
+            --certificate-oidc-issuer="https://token.actions.githubusercontent.com"
