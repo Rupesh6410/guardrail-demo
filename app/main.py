@@ -56,3 +56,10 @@ async def root() -> dict:
         "environment": settings.environment,
         "status": "running",
     }
+@app.get("/version", tags=["release"])
+async def version() -> dict:
+    return {
+        "service": settings.service_name,
+        "version": "1.0.0",
+        "release": "blue-green-demo",
+    }
