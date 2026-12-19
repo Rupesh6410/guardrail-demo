@@ -72,6 +72,16 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
+      # 7. Generate Software Bill of Materials
+      - name: Generate SBOM with Syft
+        uses: anchore/sbom-action@v0
+        with:
+          image: guardrailacr6410.azurecr.io/guardrail-api:${{ github.sha }}
+          format: spdx-json
+          output-file: guardrail-sbom.spdx.json
+          artifact-name: guardrail-sbom
+          upload-artifact: true
+
       # 6. Authenticate with Azure using OIDC
       - name: Azure Login
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
