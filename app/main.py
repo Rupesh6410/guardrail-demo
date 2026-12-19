@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Guardrail API",
     description="Production-style FastAPI microservice for the Guardrail platform demo",
-    version="0.1.0",
+    version="1.1.0",
     lifespan=lifespan,
     debug=settings.debug,
 )
@@ -52,7 +52,7 @@ async def metrics() -> str:
 async def root() -> dict:
     return {
         "service": settings.service_name,
-        "version": "0.1.0",
+        "version": "1.1.0",
         "environment": settings.environment,
         "status": "running",
     }
@@ -60,6 +60,6 @@ async def root() -> dict:
 async def version() -> dict:
     return {
         "service": settings.service_name,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "release": "blue-green-demo",
     }
