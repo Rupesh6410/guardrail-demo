@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: guardrail-api
-          image: guardrailacr6410.azurecr.io/guardrail-api@sha256:607d281b67d6f01ea64837a853f11403fb3a8d341113334ba46794a1b17bebc3
+          image: guardrailacr6410.azurecr.io/guardrail-api@sha256:a847a008b83a3ef23d1136b1b24f19d1773b833c2d04afda5fad973df446d346
 
           ports:
             - name: http
