@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: guardrail-api-active
   namespace: guardrail-app
+  labels:
+    monitoring: prometheus
 
 spec:
   type: ClusterIP
