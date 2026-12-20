@@ -8,7 +8,7 @@ metadata:
     monitoring: prometheus
 
 spec:
-  type: ClusterIP
+  type: LoadBalancer
 
   selector:
     app: guardrail-api-bg
